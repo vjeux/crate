@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="1M Pixels">
+<title>1 Million Pixels</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; touch-action: none; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+#box { position: fixed; left: env(safe-area-inset-left); right: env(safe-area-inset-right); top: env(safe-area-inset-top); bottom: env(safe-area-inset-bottom); overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+canvas { display: block; position: absolute; left: 0; top: 0; outline: none; transform-origin: 0 0; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#crash { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; box-sizing: border-box; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); background: #000; color: #eee; font: 16px -apple-system, system-ui, sans-serif; opacity: 0; transition: opacity .35s ease-out; }
+#crash.on { display: flex; }
+#crash.shown { opacity: 1; }
+#crash .card { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 32em; text-align: center; transform: scale(.85); transition: transform .55s cubic-bezier(.34, 1.56, .64, 1); }
+#crash.shown .card { transform: scale(1); }
+#crash .px { display: grid; grid-template-columns: repeat(3, 16px); gap: 4px; }
+#crash .px i { width: 16px; height: 16px; background: #3b3b3b; animation: pxpop .45s cubic-bezier(.34, 1.56, .64, 1) both; }
+#crash .px i:nth-child(2) { animation-delay: .06s; } #crash .px i:nth-child(3) { animation-delay: .12s; }
+#crash .px i:nth-child(4) { animation-delay: .18s; } #crash .px i:nth-child(6) { animation-delay: .24s; }
+#crash .px i:nth-child(7) { animation-delay: .30s; } #crash .px i:nth-child(8) { animation-delay: .36s; } #crash .px i:nth-child(9) { animation-delay: .42s; }
+#crash .px i.g { background: #ffd23f; animation: pxpop .45s cubic-bezier(.34, 1.56, .64, 1) .55s both, pxglow 1.6s ease-in-out 1.1s infinite; }
+@keyframes pxpop { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes pxglow { 0%, 100% { box-shadow: 0 0 6px #ffb800; } 50% { box-shadow: 0 0 22px #ffb800; transform: scale(1.15); } }
+#crash h1 { font-size: 22px; margin: 4px 0 0; }
+#crash p { margin: 0; opacity: .82; line-height: 1.35; }
+#crash button { font: 600 18px -apple-system, system-ui, sans-serif; min-width: 180px; min-height: 48px; padding: 0 28px; border: 0; border-radius: 10px; background: #fff; color: #000; cursor: pointer; }
+#crash .sent { font-size: 13px; opacity: .6; }
+#crash details { font-size: 12px; opacity: .55; max-width: 100%; }
+#crash pre { white-space: pre-wrap; word-break: break-word; text-align: left; max-height: 30vh; overflow: auto; -webkit-user-select: text; user-select: text; }
+#a2hs { position: fixed; z-index: 40; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translate(-50%, 160%); display: none; align-items: center; gap: 12px; box-sizing: border-box; width: min(560px, calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right))); padding: 10px 8px 10px 16px; background: rgba(12, 12, 12, .94); color: #eee; border: 2px solid #ffd23f; border-radius: 12px; font: 15px -apple-system, system-ui, sans-serif; line-height: 1.3; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
+#a2hs.on { display: flex; }
+#a2hs.shown { transform: translate(-50%, 0); }
+#a2hs b { color: #ffd23f; }
+#a2hs .share { display: inline-block; width: 15px; height: 18px; vertical-align: -3px; }
+#a2hs button { flex: none; min-width: 44px; min-height: 44px; border: 0; border-radius: 8px; background: transparent; color: #eee; font: 600 22px -apple-system, system-ui, sans-serif; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="box"><canvas id="game" tabindex="0"></canvas></div>
+<div id="crash" role="alert"><div class="card"><div class="px"><i></i><i></i><i></i><i></i><i class="g"></i><i></i><i></i><i></i><i></i></div><h1 id="crash-title">The game stopped</h1><p id="crash-text">Something went wrong. Your progress up to the last autosave is safe.</p><button id="crash-reload">Reload</button><p class="sent" id="crash-sent"></p><details><summary id="crash-summary">Details</summary><pre id="crash-detail"></pre></details></div></div>
+<div id="a2hs" role="status"><span id="a2hs-text"></span><button id="a2hs-close" aria-label="Close">&times;</button></div>
+<script>
+// The crash screen (wasm panics, a game that never started or stopped responding) and its report
+// to the leaderboard server (platform::crash). Here, not in Rust: after a panic the wasm module is
+// dead, and a page whose wasm never loaded has none.
+// The game keeps nothing in localStorage but this script's two flags (10mpv:crashes, 10mpv:a2hs): it
+// reads them before the wasm, and with it the IndexedDB store of everything the game saves, exists.
+// (And the wasm's save journal, 10mpv:journal: game::platform::journal.)
+(() => {
+  const SERVER = 'https://fooo.fr/pixels/api/'; // game::det::board::SERVER
+  let shown = false, lastError = '', visibleSince = performance.now();
+  const $ = id => document.getElementById(id);
+  // At most 10 reports a day from this browser.
+  function allowed() {
+    const day = new Date().toISOString().slice(0, 10);
+    let [d, n] = (localStorage.getItem('10mpv:crashes') || '').split(' ');
+    n = d === day ? +n || 0 : 0;
+    if (n >= 10) return false;
+    localStorage.setItem('10mpv:crashes', day + ' ' + (n + 1));
+    return true;
+  }
+  // body: the report (JSON text); detail: what Details shows.
+  // Every pointer down the page gets, wherever it lands (window.__pxPageDowns): with the game's
+  // own count (window.__pxInput.downs) it tells a dead tap the page never saw from one the game
+  // did not take.
+  addEventListener('pointerdown', () => { window.__pxPageDowns = (window.__pxPageDowns || 0) + 1; }, { capture: true, passive: true });
+  window.__pxCrash = (body, detail, title, text) => {
+    if (shown) return;
+    shown = true;
+    $('crash-title').textContent = title || 'The game stopped';
+    $('crash-text').textContent = text || 'Something went wrong. Your progress up to the last autosave is safe.';
+    $('crash-detail').textContent = detail || '';
+    let sent = '';
+    // A page served from this machine is a developer's test: it sends no report (the lab's page:
+    // to its board=, a local px-board), never one to the players' server.
+    const local = /^(localhost|127\.|\[::1\]|0\.0\.0\.0)/.test(location.hostname);
+    if (!local) {
+      sent = 'A report was sent to the developer. Thank you!';
+      try {
+        if (allowed()) {
+          fetch(SERVER + 'crash', { method: 'POST', body, mode: 'no-cors', keepalive: true }).catch(() => {});
+        }
+      } catch (e) {}
+    }
+    $('crash-sent').textContent = sent;
+    const el = $('crash');
+    el.classList.add('on');
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('shown')));
+  };
+  $('crash-reload').onclick = () => location.reload();
+  // "Add to Home Screen", once, in iOS Safari outside the installed app: a home screen app runs
+  // full screen and offline, and iOS keeps its storage. Shown 3 s after the first tap, gone after
+  // 14 s or on its close button (the lab's page: ?a2hs shows it anywhere, at the first tap).
+  (() => {
+    const ua = navigator.userAgent;
+    const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const safari = ios && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+    const installed = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+    const want = safari && !installed && !localStorage.getItem('10mpv:a2hs');
+    if (!want || shown) return;
+    const el = $('a2hs');
+    const hide = () => { el.classList.remove('shown'); setTimeout(() => el.classList.remove('on'), 500); };
+    $('a2hs-close').onclick = e => { e.stopPropagation(); hide(); };
+    addEventListener('pointerdown', () => setTimeout(() => {
+      if (shown) return;
+      try { localStorage.setItem('10mpv:a2hs', String(Date.now())); } catch (e) {}
+      const share = '<b>Share</b> <svg class="share" viewBox="0 0 15 18" fill="none" stroke="rgb(255,210,63)" stroke-width="1.6"><path d="M7.5 1v11M3.5 5l4-4 4 4M4 8H1.5v9h12V8H11"/></svg>';
+      // iOS 26 Safari keeps Share in its ⋯ menu (and Add to Home Screen under More in the share
+      // sheet); iOS 18 and before show Share in the toolbar: the hint names both.
+      const more = '<b class="more">\u22EF</b>';
+      $('a2hs-text').innerHTML = 'Play it like an app: tap ' + more + ' or ' + share + ', then <b>Add to Home Screen</b>. It works offline, full screen, and keeps your saves.';
+      el.classList.add('on');
+      requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('shown')));
+      setTimeout(hide, 14000);
+    }, 3000), { once: true });
+  })();
+  // The phone took the game's graphics away (memory pressure, a long time in the background): the
+  // renderer cannot rebuild them, so offer a reload.
+  const canvas = $('game');
+  if (canvas) canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); report('webgl', 'WebGL context lost', '', 'The graphics stopped', 'The device reset the game\'s graphics. Reload to go on; your progress up to the last autosave is safe.'); });
+  function report(kind, message, where, title, text) {
+    const ctx = window.__pxCtx || {};
+    const body = JSON.stringify({ build: ctx.build || 'dev', level: ctx.level || 0, kind, message: String(message).slice(0, 2000), where: where ? String(where).slice(0, 300) : undefined, ua: navigator.userAgent.slice(0, 300), secs: Math.round(performance.now() / 100) / 10 });
+    window.__pxCrash(body, String(message) + (where ? '\n' + where : ''), title, text);
+  }
+  const NOSTART = ['The game could not start', 'Check the connection and reload. If it keeps happening, this browser may be too old.'];
+  window.__pxStartFailed = e => report('error', 'start: ' + (e && e.message || e), e && e.stack ? String(e.stack).split('\n').slice(0, 3).join(' | ') : '', NOSTART[0], NOSTART[1]);
+  addEventListener('error', e => {
+    lastError = (e.message || 'error') + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : '');
+    if (!window.__pxFrame) report('error', e.message || 'error', e.filename ? e.filename + ':' + e.lineno + ':' + e.colno : '', NOSTART[0], NOSTART[1]);
+  });
+  addEventListener('unhandledrejection', e => {
+    const r = e.reason;
+    lastError = String(r && r.message || r);
+    if (!window.__pxFrame) report('rejection', lastError, r && r.stack ? String(r.stack).split('\n').slice(0, 2).join(' | ') : '', NOSTART[0], NOSTART[1]);
+  });
+  document.addEventListener('visibilitychange', () => { visibleSince = performance.now(); });
+  // A game that stopped drawing (an exception broke its frame loop) while the page draws: the
+  // page's own animation frames keep coming but the game's do not, for 10 s and 30 frames. (A
+  // timer would also fire after one long busy task, or under a test's virtual time, when no
+  // frame ran at all.)
+  let lastGame = 0, idleFrames = 0;
+  const beat = () => {
+    const f = window.__pxFrame;
+    if (f !== lastGame) { lastGame = f; idleFrames = 0; }
+    else if (f && !window.__pxBusy && document.visibilityState === 'visible') {
+      idleFrames++;
+      const now = performance.now();
+      if (idleFrames >= 30 && now - f > 10000 && now - visibleSince > 10000) report('error', 'the game stopped responding (no frame for ' + Math.round((now - f) / 1000) + ' s)' + (lastError ? ': ' + lastError : ''), '');
+    }
+    if (!shown) requestAnimationFrame(beat);
+  };
+  requestAnimationFrame(beat);
+})();
+</script>
+<script type="module">
+import init from './pkg/game.js';
+// The game's module ships as an xz stream (px-site build): pkg/unxz.wasm (no imports) unpacks it.
+(async () => {
+  const [z, x] = await Promise.all(['pkg/game_bg.wasm', 'pkg/unxz.wasm'].map(async (p) => (await fetch(p)).arrayBuffer()));
+  const u = (await WebAssembly.instantiate(x, {})).instance.exports;
+  // (The memory may grow in each call: its buffer is read after.)
+  const p = u.px_alloc(z.byteLength);
+  new Uint8Array(u.memory.buffer, p, z.byteLength).set(new Uint8Array(z));
+  const n = u.px_unxz(z.byteLength);
+  if (!n) throw new Error('pkg/game_bg.wasm: not a valid xz stream');
+  await init({ module_or_path: new Uint8Array(u.memory.buffer, u.px_out(), n).slice() });
+})().catch(e => window.__pxStartFailed(e));
+</script>
+</body>
+</html>
