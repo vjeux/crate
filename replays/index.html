@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Replays</title>
+<style>
+body { margin: 16px; background: #111; color: #ddd; font: 14px -apple-system, system-ui, sans-serif; }
+h1 { font-size: 18px; font-weight: 600; }
+table { border-collapse: collapse; }
+th, td { padding: 6px 10px; border-bottom: 1px solid #333; text-align: left; white-space: nowrap; }
+th { cursor: pointer; user-select: none; color: #ffd23f; position: sticky; top: 0; background: #111; }
+th.up::after { content: " \25B2"; } th.down::after { content: " \25BC"; }
+tr:hover td { background: #1c1c1c; }
+a { color: #7fd0ff; }
+</style>
+</head>
+<body>
+<h1>Replays (8)</h1>
+<table id="t">
+<thead><tr><th>set</th><th>loadout</th><th>world</th><th>scenario</th><th>golden</th><th>player</th><th>length</th><th>done</th><th>decisions</th><th></th></tr></thead>
+<tbody>
+<tr><td>sample</td><td>Orange{Tunnel:3}</td><td data-v="1">1</td><td>target</td><td>0</td><td>path[spots=1,dirs=32]</td><td data-v="2825">0:28</td><td>yes</td><td>yes</td><td><a href="../?replay=../replays/sample/w1-s1-target-Orange_Tunnel_3_-path_spots_1_dirs_32_.replay">watch</a></td></tr>
+<tr><td>sample</td><td>Orange{Tunnel:3}</td><td data-v="1">1</td><td>clear25</td><td>0</td><td>path[spots=1,dirs=32]</td><td data-v="22204">3:42</td><td>yes</td><td>yes</td><td><a href="../?replay=../replays/sample/w1-s2-clear25-Orange_Tunnel_3_-path_spots_1_dirs_32_.replay">watch</a></td></tr>
+<tr><td>sample</td><td>White{Mega Blast:2}</td><td data-v="1">1</td><td>clear25</td><td>0</td><td>path[spots=1,dirs=32]</td><td data-v="38103">6:21</td><td>yes</td><td>yes</td><td><a href="../?replay=../replays/sample/w1-s2-clear25-White_Mega_Blast_2_-path_spots_1_dirs_32_.replay">watch</a></td></tr>
+<tr><td>sample</td><td>White{Mega Blast:2}</td><td data-v="1">1</td><td>target</td><td>0</td><td>path[spots=1,dirs=32]</td><td data-v="10050">1:40</td><td>yes</td><td>yes</td><td><a href="../?replay=../replays/sample/w1-s2-target-White_Mega_Blast_2_-path_spots_1_dirs_32_.replay">watch</a></td></tr>
+<tr><td>sample</td><td>Orange{Tunnel:3}</td><td data-v="6">6</td><td>target</td><td>0</td><td>path[spots=1,dirs=32]</td><td data-v="3794">0:37</td><td>yes</td><td>yes</td><td><a href="../?replay=../replays/sample/w6-s1-target-Orange_Tunnel_3_-path_spots_1_dirs_32_.replay">watch</a></td></tr>
+<tr><td>sample</td><td>Orange{Tunnel:3}</td><td data-v="6">6</td><td>clear25</td><td>0</td><td>path[spots=1,dirs=32]</td><td data-v="18959">3:09</td><td>yes</td><td>yes</td><td><a href="../?replay=../replays/sample/w6-s2-clear25-Orange_Tunnel_3_-path_spots_1_dirs_32_.replay">watch</a></td></tr>
+<tr><td>sample</td><td>White{Mega Blast:2}</td><td data-v="6">6</td><td>clear25</td><td>0</td><td>path[spots=1,dirs=32]</td><td data-v="35302">5:53</td><td>yes</td><td>yes</td><td><a href="../?replay=../replays/sample/w6-s2-clear25-White_Mega_Blast_2_-path_spots_1_dirs_32_.replay">watch</a></td></tr>
+<tr><td>sample</td><td>White{Mega Blast:2}</td><td data-v="6">6</td><td>target</td><td>0</td><td>path[spots=1,dirs=32]</td><td data-v="12006">2:00</td><td>yes</td><td>yes</td><td><a href="../?replay=../replays/sample/w6-s2-target-White_Mega_Blast_2_-path_spots_1_dirs_32_.replay">watch</a></td></tr>
+</tbody>
+</table>
+<script>
+(() => {
+  const t = document.getElementById('t');
+  const ths = [...t.tHead.rows[0].cells];
+  ths.forEach((th, i) => th.addEventListener('click', () => {
+    const up = !th.classList.contains('up');
+    ths.forEach(h => h.classList.remove('up', 'down'));
+    th.classList.add(up ? 'up' : 'down');
+    const key = r => { const c = r.cells[i]; return c.dataset.v !== undefined ? parseFloat(c.dataset.v) : c.textContent; };
+    const rows = [...t.tBodies[0].rows];
+    rows.sort((a, b) => { const x = key(a), y = key(b); const c = typeof x === 'number' ? x - y : String(x).localeCompare(String(y)); return up ? c : -c; });
+    rows.forEach(r => t.tBodies[0].appendChild(r));
+  }));
+})();
+</script>
+</body>
+</html>
