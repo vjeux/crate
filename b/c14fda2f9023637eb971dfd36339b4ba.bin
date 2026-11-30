@@ -275,16 +275,16 @@ function wasm_bindgen_ddcf8a6ebcbf6ee8___convert__closures_____invoke___web_sys_
     wasm.wasm_bindgen_ddcf8a6ebcbf6ee8___convert__closures_____invoke___web_sys_fe3422835fbdfc06___features__gen_MessageEvent__MessageEvent_____(arg0, arg1, addHeapObject(arg2));
 }
 
-function wasm_bindgen_ddcf8a6ebcbf6ee8___convert__closures_____invoke______(arg0, arg1) {
-    wasm.wasm_bindgen_ddcf8a6ebcbf6ee8___convert__closures_____invoke______(arg0, arg1);
+function wasm_bindgen_ddcf8a6ebcbf6ee8___convert__closures_____invoke___wasm_bindgen_ddcf8a6ebcbf6ee8___JsValue_____(arg0, arg1, arg2) {
+    wasm.wasm_bindgen_ddcf8a6ebcbf6ee8___convert__closures_____invoke___wasm_bindgen_ddcf8a6ebcbf6ee8___JsValue_____(arg0, arg1, addHeapObject(arg2));
 }
 
 function wasm_bindgen_ddcf8a6ebcbf6ee8___convert__closures_____invoke___f64_____(arg0, arg1, arg2) {
     wasm.wasm_bindgen_ddcf8a6ebcbf6ee8___convert__closures_____invoke___f64_____(arg0, arg1, arg2);
 }
 
-function wasm_bindgen_ddcf8a6ebcbf6ee8___convert__closures_____invoke___wasm_bindgen_ddcf8a6ebcbf6ee8___JsValue_____(arg0, arg1, arg2) {
-    wasm.wasm_bindgen_ddcf8a6ebcbf6ee8___convert__closures_____invoke___wasm_bindgen_ddcf8a6ebcbf6ee8___JsValue_____(arg0, arg1, addHeapObject(arg2));
+function wasm_bindgen_ddcf8a6ebcbf6ee8___convert__closures_____invoke______(arg0, arg1) {
+    wasm.wasm_bindgen_ddcf8a6ebcbf6ee8___convert__closures_____invoke______(arg0, arg1);
 }
 
 function wasm_bindgen_ddcf8a6ebcbf6ee8___convert__closures_____invoke___wasm_bindgen_ddcf8a6ebcbf6ee8___JsValue__wasm_bindgen_ddcf8a6ebcbf6ee8___JsValue_____(arg0, arg1, arg2, arg3) {
@@ -595,6 +595,10 @@ function __wbg_get_imports() {
         const ret = getObject(arg0).createVertexArray();
         return isLikeNone(ret) ? 0 : addHeapObject(ret);
     };
+    imports.wbg.__wbg_ctrlKey_5621e1a6fd6decc2 = function(arg0) {
+        const ret = getObject(arg0).ctrlKey;
+        return ret;
+    };
     imports.wbg.__wbg_currentTime_638f97cb683af2e3 = function(arg0) {
         const ret = getObject(arg0).currentTime;
         return ret;
@@ -624,6 +628,14 @@ function __wbg_get_imports() {
         const ret = getObject(arg0).delete(getObject(arg1));
         return addHeapObject(ret);
     }, arguments) };
+    imports.wbg.__wbg_deltaMode_07ce5244f9725729 = function(arg0) {
+        const ret = getObject(arg0).deltaMode;
+        return ret;
+    };
+    imports.wbg.__wbg_deltaX_52dbec35cfc88ef2 = function(arg0) {
+        const ret = getObject(arg0).deltaX;
+        return ret;
+    };
     imports.wbg.__wbg_deltaY_533a14decfb96f6b = function(arg0) {
         const ret = getObject(arg0).deltaY;
         return ret;
@@ -995,6 +1007,10 @@ function __wbg_get_imports() {
         const ret = getObject(arg0).maxTouchPoints;
         return ret;
     };
+    imports.wbg.__wbg_metaKey_5e1cfce6326629a8 = function(arg0) {
+        const ret = getObject(arg0).metaKey;
+        return ret;
+    };
     imports.wbg.__wbg_navigator_971384882e8ea23a = function(arg0) {
         const ret = getObject(arg0).navigator;
         return addHeapObject(ret);
@@ -1350,6 +1366,10 @@ function __wbg_get_imports() {
     };
     imports.wbg.__wbg_shaderSource_3d2fab949529ee31 = function(arg0, arg1, arg2, arg3) {
         getObject(arg0).shaderSource(getObject(arg1), getStringFromWasm0(arg2, arg3));
+    };
+    imports.wbg.__wbg_shiftKey_02a93ca3ce31a4f4 = function(arg0) {
+        const ret = getObject(arg0).shiftKey;
+        return ret;
     };
     imports.wbg.__wbg_stack_0ed75d68575b0f3c = function(arg0, arg1) {
         const ret = getObject(arg1).stack;
