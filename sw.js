@@ -40,7 +40,7 @@ self.addEventListener('fetch', e => {
         }
         if (r) return r;
       }
-      return Response.redirect(scope.pathname, 302);
+      return Response.redirect(scope.pathname + url.search, 302);
     })());
     return;
   }

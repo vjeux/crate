@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crate</title>
+<style>html, body { margin: 0; height: 100%; background: #000; color: #ccc; font: 16px -apple-system, system-ui, sans-serif; } p { padding: 24px; }</style>
+</head>
+<body>
+<p id="s"></p>
+<script>
+(() => {
+  const key = 'crate:forward', now = Date.now();
+  let last = 0;
+  try { last = +(sessionStorage.getItem(key) || 0); sessionStorage.setItem(key, String(now)); } catch (e) {}
+  if (now - last < 5000) {
+    document.getElementById('s').textContent = 'This browser did not let the game install for offline play (service workers are off, as in some private windows). Open it in a normal window.';
+    return;
+  }
+  location.replace('../' + location.search + location.hash);
+})();
+</script>
+<noscript><p><a href="../">Open the game</a></p></noscript>
+</body>
+</html>
