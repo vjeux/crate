@@ -2,42 +2,15 @@
 (() => {
 const $ = id => document.getElementById(id);
 const say = t => { $('s').textContent = t; console.log('crate: ' + t); };
-const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 
-function idb() {
-  return new Promise((res, rej) => {
-    const r = indexedDB.open('crate', 1);
-    r.onupgradeneeded = () => r.result.createObjectStore('k');
-    r.onsuccess = () => res(r.result);
-    r.onerror = () => rej(r.error);
-  });
-}
-async function kget() {
-  const db = await idb();
-  return new Promise(res => { const q = db.transaction('k').objectStore('k').get('key'); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); });
-}
-async function kput(k) {
-  const db = await idb();
-  return new Promise(res => { const t = db.transaction('k', 'readwrite'); t.objectStore('k').put(k, 'key'); t.oncomplete = () => res(); t.onerror = () => res(); });
-}
-async function derive(pass, meta) {
-  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
-  return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: b64d(meta.s), iterations: meta.it }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-}
 async function fetchBlob(name) {
   const r = await fetch('b/' + name + '.bin', { cache: 'no-store' });
   if (!r.ok) throw new Error('HTTP ' + r.status);
   return new Uint8Array(await r.arrayBuffer());
 }
-async function open(key, blob) {
-  return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: blob.subarray(0, 12) }, key, blob.subarray(12)));
-}
-// null: wrong key. Throws when the index cannot be fetched (network, server mid-publish).
-// An open site (meta.o) has no key: its blobs are the plain files.
-async function readIndex(key, meta) {
-  const blob = await fetchBlob(meta.i);
-  if (meta.o) return JSON.parse(new TextDecoder().decode(blob));
-  try { return JSON.parse(new TextDecoder().decode(await open(key, blob))); } catch (e) { return null; }
+// Throws when the index cannot be fetched (network, server mid-publish).
+async function readIndex(meta) {
+  return JSON.parse(new TextDecoder().decode(await fetchBlob(meta.i)));
 }
 function retryLater(msg) {
   say(msg);
@@ -46,7 +19,7 @@ function retryLater(msg) {
   b.onclick = () => location.reload();
   $('ui').appendChild(b);
 }
-async function install(key, meta, index) {
+async function install(meta, index) {
   const name = 'crate-app-' + meta.v;
   await caches.delete(name);
   const cache = await caches.open(name);
@@ -76,15 +49,13 @@ async function install(key, meta, index) {
       let plain = null;
       if (gz && f.z) {
         try {
-          const zb = await fetchBlob(f.z);
-          plain = await inflate(meta.o ? zb : await open(key, zb));
+          plain = await inflate(await fetchBlob(f.z));
           if (plain.length !== f.n) plain = null;
           else bytes += f.zn;
         } catch (e) { plain = null; }
       }
       if (!plain) {
-        const blob = await fetchBlob(f.b);
-        plain = meta.o ? blob : await open(key, blob);
+        plain = await fetchBlob(f.b);
         bytes += f.n;
       }
       await cache.put(req, new Response(plain, { headers: { 'Content-Type': f.t } }));
@@ -114,33 +85,9 @@ async function main() {
   if (haveCache && (!meta || meta.v === have)) { location.replace('app/index.html' + location.search); return; }
   if (!meta) { say(haveCache ? '' : 'Offline. Open once while online to install.'); return; }
   console.log('crate: have ' + have + ' ' + haveCache);
-  let key = meta.o ? null : await kget();
-  console.log('crate: key ' + !!key);
-  let index = (key || meta.o) ? await readIndex(key, meta) : null;
-  if (!index && window.__boxTestPass) {
-    key = await derive(window.__boxTestPass, meta);
-    index = await readIndex(key, meta);
-    if (index) await kput(key);
-  }
-  if (!index) {
-    key = null;
-    $('f').style.display = 'flex';
-    $('p').focus();
-    await new Promise(res => {
-      $('f').onsubmit = async ev => {
-        ev.preventDefault();
-        say('Checking...');
-        const k = await derive($('p').value.trim(), meta);
-        let ix = null;
-        try { ix = await readIndex(k, meta); } catch (e) { say('Could not download (' + e.message + '). Try again.'); return; }
-        if (!ix) { say('Wrong passphrase'); return; }
-        key = k; index = ix; $('f').style.display = 'none'; res();
-      };
-    });
-    await kput(key);
-  }
+  const index = await readIndex(meta);
   say('Installing...');
-  try { await install(key, meta, index); } catch (e) {
+  try { await install(meta, index); } catch (e) {
     if (haveCache) { location.replace('app/index.html' + location.search); return; }
     retryLater('Install failed (' + e.message + ').');
     return;
