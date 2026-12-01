@@ -12,18 +12,8 @@ self.addEventListener('fetch', e => {
   const rel = url.pathname.slice(scope.pathname.length);
   if (rel === 'app/board.json') {
     // The leaderboard's address: the site's own board.json, never cached (a tunnel's URL changes
-    // when it restarts and only board.json is republished); offline, the app's copy.
-    e.respondWith((async () => {
-      try {
-        const r = await fetch(scope.pathname + 'board.json', { cache: 'no-store' });
-        if (r.ok) return r;
-      } catch (err) {}
-      for (const k of (await caches.keys()).filter(k => k.startsWith('crate-app-'))) {
-        const r = await (await caches.open(k)).match(scope.pathname + rel);
-        if (r) return r;
-      }
-      return new Response('{}', { status: 404 });
-    })());
+    // when it restarts and only board.json is published again; the app has no copy of it).
+    e.respondWith(fetch(scope.pathname + 'board.json', { cache: 'no-store' }).catch(() => new Response('{}', { status: 404 })));
     return;
   }
   if (rel.startsWith('app/')) {

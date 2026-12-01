@@ -2,7 +2,25 @@
 (() => {
 const $ = id => document.getElementById(id);
 const say = t => { $('s').textContent = t; console.log('crate: ' + t); };
-
+// The installed app is its cache, crate-app-<v> (v.json's version): every file under app/<path>,
+// each saying the blob it came from (X-Crate-Blob), the app's page put last, so a cache that has
+// its page is complete. Nothing else is kept about it.
+const APP = 'crate-app-';
+const PAGE = 'index.html';
+const BLOB = 'X-Crate-Blob';
+// The installed version: `want`'s cache if it is complete, else the first complete one.
+async function installed(want) {
+  let first = null;
+  for (const k of await caches.keys()) {
+    if (!k.startsWith(APP)) continue;
+    const v = k.slice(APP.length);
+    const page = await (await caches.open(k)).match('app/' + PAGE);
+    if (!page || !page.headers.get(BLOB)) continue;
+    if (v === want) return v;
+    first = first || v;
+  }
+  return first;
+}
 async function fetchBlob(name) {
   const r = await fetch('b/' + name + '.bin', { cache: 'no-store' });
   if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -19,55 +37,62 @@ function retryLater(msg) {
   b.onclick = () => location.reload();
   $('ui').appendChild(b);
 }
-async function install(meta, index) {
-  const name = 'crate-app-' + meta.v;
+function open() {
+  location.replace('app/' + PAGE + location.search);
+}
+async function install(meta, index, have) {
+  const name = APP + meta.v;
   await caches.delete(name);
   const cache = await caches.open(name);
-  // Files whose blob is unchanged since the installed version are copied from its cache:
-  // an update downloads only what changed.
-  const haveV = localStorage.getItem('crate:v');
-  let prev = {};
-  try { prev = JSON.parse(localStorage.getItem('crate:index') || '{}'); } catch (e) {}
-  const old = haveV && haveV !== meta.v && await caches.has('crate-app-' + haveV) ? await caches.open('crate-app-' + haveV) : null;
+  // Files whose blob is unchanged since the installed version are copied from its cache: an
+  // update downloads only what changed.
+  const old = have ? await caches.open(APP + have) : null;
+  const kept = new Map();
+  for (const f of index) {
+    const r = old && await old.match('app/' + f.p);
+    if (r && r.headers.get(BLOB) === f.b) kept.set(f.p, r);
+  }
   // A gzip twin (f.z) downloads instead of the file where the browser can inflate it.
   const gz = typeof DecompressionStream === 'function';
-  const fetchTotal = index.reduce((a, f) => a + (old && prev[f.p] === f.b ? 0 : (gz && f.z ? f.zn : f.n)), 0);
+  const fetchTotal = index.reduce((a, f) => a + (kept.has(f.p) ? 0 : (gz && f.z ? f.zn : f.n)), 0);
   const verb = old ? 'Updating ' : 'Installing ';
   let bytes = 0;
-  let next = 0;
   async function inflate(z) {
     return new Uint8Array(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
   }
-  async function worker() {
-    while (next < index.length) {
-      const f = index[next++];
-      const req = new Request('app/' + f.p);
-      if (old && prev[f.p] === f.b) {
-        const r = await old.match(req);
-        if (r) { await cache.put(req, r); continue; }
-      }
-      let plain = null;
-      if (gz && f.z) {
-        try {
-          plain = await inflate(await fetchBlob(f.z));
-          if (plain.length !== f.n) plain = null;
-          else bytes += f.zn;
-        } catch (e) { plain = null; }
-      }
-      if (!plain) {
-        plain = await fetchBlob(f.b);
-        bytes += f.n;
-      }
-      await cache.put(req, new Response(plain, { headers: { 'Content-Type': f.t } }));
-      say(verb + Math.min(100, Math.floor(100 * bytes / Math.max(1, fetchTotal))) + '%');
+  async function put(f) {
+    const req = new Request('app/' + f.p);
+    const r = kept.get(f.p);
+    if (r) {
+      await cache.put(req, r);
+      return;
     }
+    let plain = null;
+    if (gz && f.z) {
+      try {
+        plain = await inflate(await fetchBlob(f.z));
+        if (plain.length !== f.n) plain = null;
+        else bytes += f.zn;
+      } catch (e) { plain = null; }
+    }
+    if (!plain) {
+      plain = await fetchBlob(f.b);
+      bytes += f.n;
+    }
+    await cache.put(req, new Response(plain, { headers: { 'Content-Type': f.t, [BLOB]: f.b } }));
+    say(verb + Math.min(100, Math.floor(100 * bytes / Math.max(1, fetchTotal))) + '%');
+  }
+  const page = index.find(f => f.p === PAGE);
+  if (!page) throw new Error('the index has no ' + PAGE);
+  const rest = index.filter(f => f !== page);
+  let next = 0;
+  async function worker() {
+    while (next < rest.length) await put(rest[next++]);
   }
   await Promise.all([worker(), worker(), worker(), worker()]);
-  for (const k of await caches.keys()) if (k.startsWith('crate-app-') && k !== name) await caches.delete(k);
-  const map = {};
-  for (const f of index) map[f.p] = f.b;
-  localStorage.setItem('crate:index', JSON.stringify(map));
-  localStorage.setItem('crate:v', meta.v);
+  // The page last: from here on this cache is the installed app.
+  await put(page);
+  for (const k of await caches.keys()) if (k.startsWith(APP) && k !== name) await caches.delete(k);
 }
 async function main() {
   console.log('crate: start');
@@ -80,24 +105,22 @@ async function main() {
   let meta = null;
   try { const r = await fetch('v.json?n=' + Date.now(), { cache: 'no-store' }); if (r.ok) meta = await r.json(); } catch (e) {}
   console.log('crate: meta ' + (meta ? meta.v : 'none'));
-  const have = localStorage.getItem('crate:v');
-  const haveCache = have ? await caches.has('crate-app-' + have) : false;
-  if (haveCache && (!meta || meta.v === have)) { location.replace('app/index.html' + location.search); return; }
-  if (!meta) { say(haveCache ? '' : 'Offline. Open once while online to install.'); return; }
-  console.log('crate: have ' + have + ' ' + haveCache);
+  const have = await installed(meta && meta.v);
+  console.log('crate: have ' + have);
+  if (have && (!meta || meta.v === have)) { open(); return; }
+  if (!meta) { say('Offline. Open once while online to install.'); return; }
   const index = await readIndex(meta);
   say('Installing...');
-  try { await install(meta, index); } catch (e) {
-    if (haveCache) { location.replace('app/index.html' + location.search); return; }
+  try { await install(meta, index, have); } catch (e) {
+    if (have) { open(); return; }
     retryLater('Install failed (' + e.message + ').');
     return;
   }
-  location.replace('app/index.html' + location.search);
+  open();
 }
 main().catch(e => {
-  const have = localStorage.getItem('crate:v');
-  (have ? caches.has('crate-app-' + have) : Promise.resolve(false)).then(ok => {
-    if (ok) location.replace('app/index.html' + location.search);
+  installed(null).catch(() => null).then(have => {
+    if (have) open();
     else retryLater('Could not download (' + e.message + ').');
   });
 });
